@@ -3,95 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioAesthetics — Мужской Взгляд и Биология Притяжения</title>
+    <title>BioAesthetics v3.0 — Анатомия и Притяжение</title>
     <style>
         :root {
-            --bg-main: #fcfaf7;
-            --bg-sub: #f5efe6;
+            --bg-main: #f8f6f3;
+            --bg-sub: #eee9e0;
             --card-bg: #ffffff;
             --accent-gold: #b8936e;
-            --accent-dark: #2e2824;
-            --text-main: #3d352e;
-            --text-muted: #82756a;
-            --border-color: #e8e1d7;
-            --success: #4a7c59;
-            --warning: #c08a3e;
-            --danger: #b23a3a;
+            --accent-dark: #1a1715;
+            --text-main: #2b2623;
+            --text-muted: #6b6056;
+            --border-color: #e3ddd5;
+            --success: #3e6b4d;
+            --warning: #b37e32;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--text-main); }
-        body { background-color: var(--bg-main); line-height: 1.6; padding-bottom: 80px; }
-        header { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 30px 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
-        header h1 { font-size: 2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-dark); margin-bottom: 5px; }
-        header p { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
-        .container { max-width: 1100px; margin: 40px auto 0 auto; padding: 0 20px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); }
+        body { background-color: var(--bg-main); line-height: 1.7; padding-bottom: 80px; }
         
-        .tabs-nav { display: flex; justify-content: center; background-color: var(--bg-sub); padding: 6px; border-radius: 30px; margin-bottom: 40px; border: 1px solid var(--border-color); }
-        .tab-btn { background: none; border: none; padding: 12px 30px; font-size: 0.95rem; font-weight: 500; cursor: pointer; border-radius: 25px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); flex: 1; max-width: 250px; text-align: center; }
+        /* Шапка */
+        header { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 40px 20px; text-align: center; position: sticky; top: 0; z-index: 90; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        header h1 { font-size: 2.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 4px; color: var(--accent-dark); margin-bottom: 10px; }
+        header p { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+        
+        .container { max-width: 1200px; margin: 40px auto 0 auto; padding: 0 20px; }
+        
+        /* Навигация (Адаптивная под экраны телефонов) */
+        .tabs-nav { 
+            display: flex; 
+            justify-content: center; 
+            background-color: var(--bg-sub); 
+            padding: 8px; 
+            border-radius: 40px; 
+            margin-bottom: 40px; 
+            border: 1px solid var(--border-color); 
+            flex-wrap: wrap; 
+            gap: 5px;
+        }
+        .tab-btn { 
+            background: none; 
+            border: none; 
+            padding: 12px 25px; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            border-radius: 30px; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: var(--text-muted); 
+            flex: 1 1 auto; 
+            text-align: center; 
+        }
         .tab-btn:hover { color: var(--accent-dark); }
-        .tab-btn.active { background-color: var(--card-bg); color: var(--accent-gold); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .tab-btn.active { background-color: var(--card-bg); color: var(--accent-gold); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         
-        .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+        .tab-content { display: none; animation: fadeIn 0.5s ease forwards; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         
+        /* Сетка Dashboard */
         .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
-        @media (max-width: 850px) { .dashboard-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
         
-        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.01); }
-        .card h2 { font-size: 1.3rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: var(--accent-dark); border-bottom: 1px solid var(--bg-sub); padding-bottom: 10px; }
+        /* Карточки модулей */
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 35px; box-shadow: 0 8px 30px rgba(0,0,0,0.02); }
+        .card h2 { font-size: 1.4rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; color: var(--accent-dark); border-bottom: 1px solid var(--bg-sub); padding-bottom: 12px; }
+        .card p.desc { margin-bottom: 20px; font-size: 1rem; color: var(--text-muted); }
         
-        .media-box { text-align: center; background: #fdfcfb; border-radius: 8px; padding: 15px; border: 1px dashed var(--border-color); }
-        .media-box img { max-width: 100%; height: auto; border-radius: 6px; }
-        .media-caption { margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+        /* Изображения и Галереи */
+        .media-box { text-align: center; margin-bottom: 20px; }
+        .media-box img { max-width: 100%; height: auto; border-radius: 12px; cursor: zoom-in; transition: transform 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .media-box img:hover { transform: scale(1.02); }
+        .media-caption { margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
         
-        .form-group { margin-bottom: 18px; }
-        .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
-        .form-group input { width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-main); font-size: 1rem; outline: none; }
-        .form-group input:focus { border-color: var(--accent-gold); background-color: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; cursor: zoom-in; transition: transform 0.3s ease; }
+        .gallery-grid img:hover { transform: scale(1.03); }
         
-        .btn { display: inline-block; width: 100%; padding: 14px; background-color: var(--accent-dark); color: #fff; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; text-align: center; }
-        .btn:hover { background-color: var(--accent-gold); }
+        /* Поля ввода и Формы */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+        .form-group input { width: 100%; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 10px; background-color: var(--bg-main); font-size: 1rem; outline: none; transition: 0.3s; }
+        .form-group input:focus { border-color: var(--accent-gold); background-color: #fff; box-shadow: 0 0 0 4px rgba(184, 147, 110, 0.1); }
         
-        .results-panel { margin-top: 25px; background-color: var(--bg-main); border-radius: 8px; padding: 20px; display: none; border-left: 4px solid var(--accent-gold); }
-        .result-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .btn { display: inline-block; width: 100%; padding: 16px; background-color: var(--accent-dark); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: all 0.3s ease; text-align: center; }
+        .btn:hover { background-color: var(--accent-gold); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184, 147, 110, 0.3); }
+        
+        /* Панели калькулятора */
+        .results-panel { margin-top: 25px; background-color: var(--bg-main); border-radius: 10px; padding: 25px; display: none; border-left: 5px solid var(--accent-gold); }
+        .result-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
         .result-row:last-child { border-bottom: none; }
-        .badge { font-size: 0.85rem; font-weight: bold; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; }
+        .badge { font-size: 0.9rem; font-weight: bold; padding: 6px 12px; border-radius: 6px; text-transform: uppercase; }
         .badge-success { background: #e8f5e9; color: var(--success); }
         .badge-warning { background: #fff3e0; color: var(--warning); }
         
-        .bio-list { list-style: none; }
-        .bio-list li { position: relative; padding-left: 25px; margin-bottom: 12px; font-size: 0.95rem; }
-        .bio-list li::before { content: "✦"; position: absolute; left: 0; color: var(--accent-gold); }
+        /* Полноэкранный просмотр фото (Modal Lightbox) */
+        .modal { display: none; position: fixed; z-index: 1000; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9); backdrop-filter: blur(5px); }
+        .modal-content { margin: auto; display: block; max-width: 90%; max-height: 85vh; object-fit: contain; border-radius: 8px; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-btn { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .close-btn:hover { color: var(--accent-gold); }
+
+        /* Текстовые блоки внутри карт */
+        .info-block { margin-bottom: 25px; }
+        .info-block h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--accent-gold); }
+        .info-block ul { list-style: none; padding-left: 0; }
+        .info-block ul li { position: relative; padding-left: 25px; margin-bottom: 10px; }
+        .info-block ul li::before { content: "►"; position: absolute; left: 0; color: var(--accent-gold); font-size: 0.8rem; top: 4px; }
     </style>
 </head>
 <body>
 
     <header>
         <h1>BioAesthetics</h1>
-        <p>Эстетика • Привлекательность • Биология страсти</p>
+        <p>Биология привлекательности • Эстетика • Страсть</p>
     </header>
 
     <div class="container">
         
         <div class="tabs-nav">
-            <button class="tab-btn active" onclick="switchTab('female')">Для девушек</button>
-            <button class="tab-btn" onclick="switchTab('male')">Для парней</button>
-            <button class="tab-btn" onclick="switchTab('conception')">Близость и Зачатие</button>
+            <button class="tab-btn active" onclick="switchTab('female')">Женские эталоны</button>
+            <button class="tab-btn" onclick="switchTab('male')">Мужской взгляд</button>
+            <button class="tab-btn" onclick="switchTab('conception')">Близость и Страсть</button>
         </div>
 
-        <!-- ВКЛАДКА: ДЛЯ ДЕВУШЕК -->
+        <!-- ВКЛАДКА 1 -->
         <div id="female" class="tab-content active">
             <div class="dashboard-grid">
                 <div class="card">
-                    <h2>Анатомический эталон</h2>
+                    <h2>Анатомический идеал</h2>
+                    <p class="desc">Идеальные пропорции формируются не стандартами моды, а тысячелетней эволюцией. Нажмите на фото, чтобы рассмотреть детали.</p>
                     <div class="media-box">
-                        <img src="1000299865.png" alt="Женские пропорции">
-                        <div class="media-caption">Идеальный баланс женственности и линий</div>
+                        <img src="1000299865.png" alt="Женские пропорции" onclick="openModal(this.src)">
+                        <div class="media-caption">Баланс линий и природных форм</div>
+                    </div>
+                    <div class="info-block">
+                        <h3>Почему это важно?</h3>
+                        <ul>
+                            <li>Фигура "Песочные часы" сигнализирует о высоком уровне эстрогена.</li>
+                            <li>Узкая талия подчеркивает отсутствие метаболических нарушений.</li>
+                            <li>Широкие бёдра эволюционно говорят о готовности к продолжению рода.</li>
+                        </ul>
                     </div>
                 </div>
                 <div class="card">
-                    <h2>Калькулятор пропорций (WHR)</h2>
+                    <h2>Точный расчет (WHR)</h2>
+                    <p class="desc">Формула Waist-to-Hip Ratio научно доказывает степень женской привлекательности.</p>
                     <div class="form-group">
                         <label>Рост (см)</label>
                         <input type="number" id="f-height" value="168">
@@ -104,27 +162,37 @@
                         <label>Обхват бёдер (см)</label>
                         <input type="number" id="f-hips" value="95">
                     </div>
-                    <button class="btn" onclick="calcFemale()">Анализировать фигуру</button>
+                    <button class="btn" onclick="calcFemale()">Анализировать параметры</button>
                     <div class="results-panel" id="f-results">
                         <div class="result-row"><span>Коэффициент WHR:</span><span id="f-res-whr" class="badge">0.00</span></div>
+                        <div class="result-row" style="margin-top:10px; font-size: 0.9rem; color: var(--text-muted);" id="f-res-desc"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ВКЛАДКА: ДЛЯ ПАРНЕЙ -->
+        <!-- ВКЛАДКА 2 -->
         <div id="male" class="tab-content">
             <div class="dashboard-grid">
                 <div class="card">
-                    <h2>Мужской взгляд</h2>
+                    <h2>Притяжение глазами мужчин</h2>
+                    <p class="desc">Мужской мозг оценивает женскую фигуру за миллисекунды. Это чистый биологический инстинкт.</p>
                     <div class="media-box">
-                        <img src="male_view.png" alt="Загрузите красивое фото девушки (male_view.png)" onerror="this.src='1000299865.png';">
-                        <div class="media-caption">Визуальный эталон женской привлекательности для мужчин</div>
+                        <img src="male_view.jpg" alt="Визуальный эталон" onclick="openModal(this.src)" onerror="this.src='1000299865.png';">
+                        <div class="media-caption">Подсознательный триггер привлекательности (нажмите для увеличения)</div>
+                    </div>
+                    <div class="info-block">
+                        <h3>На что обращают внимание?</h3>
+                        <ul>
+                            <li><b>Изгиб спины:</b> Угол в 45 градусов между спиной и ягодицами считается самым притягательным.</li>
+                            <li><b>Симметрия:</b> Симметричные черты лица и тела говорят о сильной генетике.</li>
+                            <li><b>Кожа и волосы:</b> Чистая кожа и густые волосы — главные маркеры молодости.</li>
+                        </ul>
                     </div>
                 </div>
                 <div class="card">
-                    <h2>Оценка привлекательности фигуры</h2>
-                    <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-muted);">Введите параметры девушки, чтобы узнать, насколько её фигура близка к биологическому идеалу, который подсознательно привлекает мужчин.</p>
+                    <h2>Сканнер привлекательности</h2>
+                    <p class="desc">Введи параметры девушки, чтобы узнать, насколько её фигура попадает в идеальный мужской радар.</p>
                     <div class="form-group">
                         <label>Обхват талии (см)</label>
                         <input type="number" id="m-waist" value="60">
@@ -133,7 +201,7 @@
                         <label>Обхват бёдер (см)</label>
                         <input type="number" id="m-hips" value="90">
                     </div>
-                    <button class="btn" onclick="calcMaleView()">Рассчитать индекс привлекательности</button>
+                    <button class="btn" onclick="calcMaleView()">Оценить притягательность</button>
                     <div class="results-panel" id="m-results">
                         <div class="result-row"><span>Оценка парней:</span><span id="m-res-score" class="badge">0.00</span></div>
                     </div>
@@ -141,33 +209,36 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА: ДЛЯ ЗАЧАТИЯ И БЛИЗОСТИ -->
+        <!-- ВКЛАДКА 3 -->
         <div id="conception" class="tab-content">
             <div class="dashboard-grid">
-                <div class="card">
-                    <h2>Биология влечения и секса</h2>
-                    <div class="media-box" style="margin-bottom: 20px;">
-                        <img src="intimacy.png" alt="Загрузите романтичное фото пары (intimacy.png)" onerror="this.src='1000299864.jpg';">
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h2>Биохимия влечения и взаимности</h2>
+                    <p class="desc">Истинное притяжение — комплексный процесс. Это глубокое взаимодействие рецепторов, внутренних триггеров и гормонального коктейля, определяющего магнетизм партнеров.</p>
+                    
+                    <div class="gallery-grid">
+                        <img src="intimacy1.jpg" alt="Эстетика 1" onclick="openModal(this.src)" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop';">
+                        <img src="intimacy2.jpg" alt="Эстетика 2" onclick="openModal(this.src)" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83164ba?w=800&auto=format&fit=crop';">
                     </div>
-                    <ul class="bio-list">
-                        <li>Регулярная половая жизнь ($ex) — ключевой фактор для поддержания здорового гормонального фона и высокой фертильности.</li>
-                        <li>Влечение и страсть стимулируют выработку окситоцина и эндорфинов, снижающих стресс.</li>
-                        <li>Овуляция у женщин усиливает природный запах (феромоны), делая её максимально привлекательной для мужчин.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h2>Калькулятор фертильного окна и либидо</h2>
-                    <div class="form-group">
-                        <label>Длина цикла (дней)</label>
-                        <input type="number" id="c-cycle" value="28">
-                    </div>
-                    <div class="form-group">
-                        <label>Уровень регулярной близости (раз в неделю)</label>
-                        <input type="number" id="c-sex" value="3">
-                    </div>
-                    <button class="btn" onclick="calcIntimacy()">Оценить биологический баланс</button>
-                    <div class="results-panel" id="c-results">
-                        <div class="result-row"><span>Шанс зачатия и либидо:</span><span id="c-res-status" class="badge">Высокий</span></div>
+                    <div class="media-caption" style="text-align: center; margin-bottom: 25px;">Кликните на любое фото для полноэкранного просмотра</div>
+
+                    <div class="dashboard-grid">
+                        <div class="info-block">
+                            <h3>Основные катализаторы</h3>
+                            <ul>
+                                <li><b>Нейромедиаторы:</b> Выделение дофамина провоцирует фиксацию внимания и повышенный интерес на старте общения.</li>
+                                <li><b>Окситоциновый маркер:</b> Отвечает за формирование ментального доверия и укрепление психологической привязанности.</li>
+                                <li><b>Эндогенные стимуляторы:</b> Повышают общий тонус, реакцию и физическую активность организма.</li>
+                            </ul>
+                        </div>
+                        <div class="info-block">
+                            <h3>Инстинктивные маркеры</h3>
+                            <ul>
+                                <li>Индивидуальные маркеры запаха кодируют генетическую совместимость и считываются подсознанием за секунды.</li>
+                                <li>Циклические изменения женского фона естественным образом регулируют уровень влечения со стороны мужчин.</li>
+                                <li>Гармоничные отношения выступают природным антистрессом и стабилизируют нервную систему.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -175,53 +246,83 @@
 
     </div>
 
+    <!-- Модальное окно просмотра -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
     <script>
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
         }
+
+        const modalWindow = document.getElementById("imageModal");
+        const modalWindowImg = document.getElementById("modalImg");
+
+        function openModal(imgSrc) {
+            if (modalWindow && modalWindowImg) {
+                modalWindow.style.display = "block";
+                modalWindowImg.src = imgSrc;
+            }
+        }
+
+        function closeModal() {
+            if (modalWindow) {
+                modalWindow.style.display = "none";
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") { closeModal(); }
+        });
 
         function calcFemale() {
             const w = parseFloat(document.getElementById('f-waist').value);
             const h = parseFloat(document.getElementById('f-hips').value);
+            if (!w || !h) return;
+            
             const whr = w / h;
             const panel = document.getElementById('f-results');
-            panel.style.display = 'block';
+            const desc = document.getElementById('f-res-desc');
             const badge = document.getElementById('f-res-whr');
+            
+            panel.style.display = 'block';
             badge.innerText = whr.toFixed(2);
-            badge.className = (whr >= 0.67 && whr <= 0.72) ? 'badge badge-success' : 'badge badge-warning';
+            
+            if (whr >= 0.67 && whr <= 0.72) {
+                badge.className = 'badge badge-success';
+                desc.innerText = "Идеальные параметры. Такой тип фигуры максимально притягивает мужское внимание на инстинктивном уровне.";
+            } else {
+                badge.className = 'badge badge-warning';
+                desc.innerText = "Отличная фигура, но выходит за рамки строгого биологического 'Золотого сечения' (0.7).";
+            }
         }
 
         function calcMaleView() {
             const w = parseFloat(document.getElementById('m-waist').value);
             const h = parseFloat(document.getElementById('m-hips').value);
+            if (!w || !h) return;
+            
             const score = w / h;
             const panel = document.getElementById('m-results');
-            panel.style.display = 'block';
             const badge = document.getElementById('m-res-score');
             
-            if (score >= 0.68 && score <= 0.71) {
-                badge.innerText = 'Идеально (0.7)';
-                badge.className = 'badge badge-success';
-            } else {
-                badge.innerText = 'Привлекательно';
-                badge.className = 'badge badge-warning';
-            }
-        }
-
-        function calcIntimacy() {
-            const sexFreq = parseFloat(document.getElementById('c-sex').value);
-            const panel = document.getElementById('c-results');
             panel.style.display = 'block';
-            const badge = document.getElementById('c-res-status');
             
-            if (sexFreq >= 3) {
-                badge.innerText = 'Оптимальный для зачатия';
+            if (score >= 0.68 && score <= 0.71) {
+                badge.innerText = '10/10 (Магнит для глаз)';
                 badge.className = 'badge badge-success';
+            } else if (score > 0.71 && score <= 0.75) {
+                badge.innerText = '8/10 (Очень привлекательно)';
+                badge.className = 'badge badge-warning';
             } else {
-                badge.innerText = 'Требуется больше активности';
+                badge.innerText = 'На любителя';
                 badge.className = 'badge badge-warning';
             }
         }
