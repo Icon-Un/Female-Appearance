@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пропорции и Эстетика: Идеальная Внешность</title>
+    <style>
+        :root {
+            --bg-color: #faf6f0;
+            --card-bg: #ffffff;
+            --text-main: #2b2520;
+            --text-muted: #70655c;
+            --accent: #b58d63;
+            --accent-light: #f4ede4;
+            --border: #e6ded5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, #f1e9de, var(--bg-color));
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Напоминание об изображениях */
+        .image-placeholder-box {
+            background-color: var(--accent-light);
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .image-placeholder-box p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder-box code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Интерактивный калькулятор */
+        .calculator-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .calculator-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: var(--bg-color);
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent);
+        }
+
+        .calc-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 25px auto;
+            padding: 14px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .calc-btn:hover {
+            background-color: #a37c53;
+        }
+
+        .results-box {
+            background-color: var(--accent-light);
+            border-radius: 8px;
+            padding: 20px;
+            display: none;
+        }
+
+        .results-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .status-ideal { color: #2e7d32; background: #e8f5e9; }
+        .status-close { color: #ef6c00; background: #fff3e0; }
+        .status-deviation { color: #c62828; background: #ffebee; }
+
+        /* Сетка с параметрами */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent-light);
+            padding-bottom: 8px;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .info-card ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        /* Секция визуализации (изображений) */
+        .images-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .img-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .img-container h4 {
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Идеальные Пропорции</h1>
+            <p>Пропорции • Здоровье • Эстетика • Эволюционная Биология</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ИНСТРУКЦИЯ ПО ИЗОБРАЖЕНИЯМ -->
+        <div class="image-placeholder-box">
+            <p>💡 Чтобы фотографии отображались на сайте:</p>
+            <p>Положи файлы изображений в ту же папку, где лежит этот файл, и переименуй их в <code>1000299865.png</code> и <code>1000299864.jpg</code> соответственно.</p>
+        </div>
+
+        <!-- СЕКЦИЯ С ФОТОГРАФИЯМИ ИЗ ЗАПРОСА -->
+        <div class="images-section">
+            <div class="img-container">
+                <h4>Схема 1: Анатомический разбор и пропорции</h4>
+                <img src="1000299865.png" alt="Инфографика: Лучшая женская внешность">
+            </div>
+            <div class="img-container">
+                <h4>Схема 2: Ключевые ракурсы и параметры тела</h4>
+                <img src="1000299864.jpg" alt="Инфографика: Идеальная женская внешность">
+            </div>
+        </div>
+
+        <!-- ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР -->
+        <div class="calculator-section">
+            <h2>Интерактивный анализ пропорций</h2>
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label for="height">Рост (см)</label>
+                    <input type="number" id="height" placeholder="Например, 168" value="168">
+                </div>
+                <div class="input-group">
+                    <label for="waist">Обхват талии (см)</label>
+                    <input type="number" id="waist" placeholder="Например, 63" value="63">
+                </div>
+                <div class="input-group">
+                    <label for="hips">Обхват бёдер (см)</label>
+                    <input type="number" id="hips" placeholder="Например, 95" value="95">
+                </div>
+                <div class="input-group">
+                    <label for="bust">Обхват бюста (см)</label>
+                    <input type="number" id="bust" placeholder="Например, 90" value="90">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calculateMetrics()">Рассчитать коэффициенты</button>
+
+            <div class="results-box" id="results">
+                <h3>Результаты расчетов и сравнение с эталонами:</h3>
+                <div class="result-item">
+                    <span>Соотношение талии к бёдрам (WHR):</span>
+                    <span id="whr-val" class="status-badge">0.00</span>
+                </div>
+                <div class="result-item">
+                    <span>Соотношение талии к росту:</span>
+                    <span id="wth-val" class="status-badge">0.00</span>
+                </div>
+                <div class="result-item">
+                    <span>Соотношение бюста к росту:</span>
+                    <span id="bth-val" class="status-badge">0.00</span>
+                </div>
+                <div class="result-item">
+                    <span>Соотношение бёдер к росту:</span>
+                    <span id="hth-val" class="status-badge">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ДАННЫЕ ИЗ ИНФОГРАФИКИ -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Лицо</h3>
+                <ul>
+                    <li>Симметрия и чистая кожа</li>
+                    <li>Высокие скулы и выразительные глаза</li>
+                    <li>Длинные ресницы и аккуратный нос</li>
+                    <li>Полные губы естественного цвета</li>
+                    <li>Чёткая челюсть и белые ровные зубы</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Тело и Силуэт</h3>
+                <ul>
+                    <li>Стройное, женственное и атлетичное телосложение</li>
+                    <li>Выраженная талия и плоский, подтянутый живот</li>
+                    <li>Пропорциональные мышцы (без чрезмерной худобы)</li>
+                    <li>Хорошая осанка, прямая спина, плавные движения</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Здоровье и Биология</h3>
+                <ul>
+                    <li>Регулярный цикл и нормальный гормональный фон</li>
+                    <li>Умеренный процент жира (20–25% оптимально для репродуктивной функции)</li>
+                    <li>Густые, блестящие волосы и крепкие ногти</li>
+                    <li>Низкий уровень стресса и здоровый сон (7–9 часов)</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateMetrics() {
+            const height = parseFloat(document.getElementById('height').value);
+            const waist = parseFloat(document.getElementById('waist').value);
+            const hips = parseFloat(document.getElementById('hips').value);
+            const bust = parseFloat(document.getElementById('bust').value);
+
+            if (!height || !waist || !hips || !bust) {
+                alert('Пожалуйста, заполните все поля корректно.');
+                return;
+            }
+
+            // Расчеты
+            const whr = waist / hips;
+            const wth = waist / height;
+            const bth = bust / height;
+            const hth = hips / height;
+
+            // Отображение блока результатов
+            document.getElementById('results').style.display = 'block';
+
+            // Оценка WHR (Эталон: 0.65 - 0.70)
+            updateElement('whr-val', whr, 0.65, 0.70);
+            // Оценка талии к росту (Эталон: 0.36 - 0.39)
+            updateElement('wth-val', wth, 0.36, 0.39);
+            // Оценка бюста к росту (Эталон: 0.51 - 0.56)
+            updateElement('bth-val', bth, 0.51, 0.56);
+            // Оценка бёдер к росту (Эталон: 0.55 - 0.60)
+            updateElement('hth-val', hth, 0.55, 0.60);
+        }
+
+        function updateElement(id, value, min, max) {
+            const el = document.getElementById(id);
+            el.innerText = value.toFixed(2);
+            el.className = 'status-badge'; // сброс
+
+            if (value >= min && value <= max) {
+                el.innerText += ' (Идеал)';
+                el.classList.add('status-ideal');
+            } else if (value >= (min - 0.04) && value <= (max + 0.04)) {
+                el.innerText += ' (Близко к норме)';
+                el.classList.add('status-close');
+            } else {
+                el.innerText += ' (Отклонение)';
+                el.classList.add('status-deviation');
+            }
+        }
+    </script>
+</body>
+</html>
